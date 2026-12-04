@@ -216,17 +216,6 @@
 			<artifactId>jibx-run</artifactId>
 			<version>1.4.5</version>
 		</dependency>
-		<dependency>
-			<groupId>org.jibx</groupId>
-			<artifactId>jibx-extras</artifactId>
-			<version>1.4.5</version>
-			<exclusions>
-		      <exclusion>
-		        <groupId>xml-apis</groupId>
-		        <artifactId>xml-apis</artifactId>
-		      </exclusion>
-		    </exclusions>
-		</dependency>
 		<!-- API, java.xml.bind module -->
 		<dependency>
 		    <groupId>jakarta.xml.bind</groupId>
@@ -291,7 +280,7 @@
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
-			<version>42.4.0</version>
+			<version>42.7.15</version>
 		</dependency>
 		<dependency>
 			<groupId>org.slf4j</groupId>
