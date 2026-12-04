@@ -47,3 +47,6 @@ doxi/.project
 doxi/target/*
 .project
 .externalToolBuilders/New_Builder.launch
+
+/target
+/.idea
