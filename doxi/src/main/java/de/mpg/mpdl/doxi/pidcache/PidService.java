@@ -4,8 +4,8 @@ import java.net.URI;
 import java.util.List;
 
 import jakarta.persistence.EntityManager;
-import javax.ws.rs.core.Context;
-import javax.ws.rs.core.SecurityContext;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.SecurityContext;
 
 import org.jibx.runtime.JiBXException;
 import org.slf4j.Logger;

@@ -1,7 +1,7 @@
 package de.mpg.mpdl.doxi.pidcache;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
 
 @SuppressWarnings("serial")
 public class InitializerServlet extends HttpServlet {

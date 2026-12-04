@@ -51,7 +51,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.8.0</version>
+				<version>3.14.1</version>
 				<configuration>
 					<release>${jdk.version}</release>
 				</configuration>
@@ -71,7 +71,7 @@
 			<plugin>
 				<groupId>org.jibx</groupId>
 				<artifactId>jibx-maven-plugin</artifactId>
-				<version>1.3.3</version>
+				<version>1.4.5</version>
 				<configuration>
 					<schemaBindingDirectory>${project.build.outputDirectory}/jibx</schemaBindingDirectory>
 					<includeSchemaBindings>
@@ -183,27 +183,43 @@
 		</dependency>
 		-->
 		
+		<!-- Jakarta Servlet API, provided by Tomcat 11 -->
+		<dependency>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
+			<version>6.1.0</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- Jakarta Annotations, provided by Tomcat 11 -->
+		<dependency>
+			<groupId>jakarta.annotation</groupId>
+			<artifactId>jakarta.annotation-api</artifactId>
+			<version>3.0.0</version>
+			<scope>provided</scope>
+		</dependency>
+
 		<!-- Rewrite filter to forward old urls to new one -->
 		<dependency>
 		    <groupId>org.tuckey</groupId>
 		    <artifactId>urlrewritefilter</artifactId>
-		    <version>4.0.4</version>
+		    <version>5.1.3</version>
 		</dependency>
 		
 		<dependency>
 		      <groupId>io.swagger.core.v3</groupId>
-		      <artifactId>swagger-jaxrs2</artifactId>
-		      <version>2.1.1</version>
+		      <artifactId>swagger-jaxrs2-jakarta</artifactId>
+		      <version>2.2.56</version>
     	</dependency>
 		<dependency>
 			<groupId>org.jibx</groupId>
 			<artifactId>jibx-run</artifactId>
-			<version>1.3.3</version>
+			<version>1.4.5</version>
 		</dependency>
 		<dependency>
 			<groupId>org.jibx</groupId>
 			<artifactId>jibx-extras</artifactId>
-			<version>1.3.3</version>
+			<version>1.4.5</version>
 			<exclusions>
 		      <exclusion>
 		        <groupId>xml-apis</groupId>
@@ -215,13 +231,13 @@
 		<dependency>
 		    <groupId>jakarta.xml.bind</groupId>
 		    <artifactId>jakarta.xml.bind-api</artifactId>
-		    <version>2.3.2</version>
+		    <version>4.0.5</version>
 		</dependency>
 		<!-- Runtime, com.sun.xml.bind module -->
 		<dependency>
 		    <groupId>org.glassfish.jaxb</groupId>
 		    <artifactId>jaxb-runtime</artifactId>
-		    <version>2.3.2</version>
+		    <version>4.0.9</version>
 		</dependency>
 		<dependency>
 			<groupId>net.sf.saxon</groupId>
@@ -231,12 +247,13 @@
 		<dependency>
 			<groupId>org.eclipse.persistence</groupId>
 			<artifactId>org.eclipse.persistence.jpa</artifactId>
-			<version>3.0.2</version>
+			<version>5.0.2</version>
 			<scope>compile</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.glassfish.jersey.containers</groupId>
 			<artifactId>jersey-container-grizzly2-servlet</artifactId>
+			<scope>test</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.glassfish.jersey.containers</groupId>
@@ -259,6 +276,13 @@
 			<artifactId>jersey-test-framework-provider-grizzly2</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!-- Jersey 4's test framework no longer brings JUnit 4 transitively -->
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.13.2</version>
+			<scope>test</scope>
+		</dependency>
 		<dependency>
 			<groupId>org.mindrot</groupId>
 			<artifactId>jbcrypt</artifactId>
@@ -272,30 +296,30 @@
 		<dependency>
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-api</artifactId>
-			<version>1.7.36</version>
+			<version>2.0.20</version>
 		</dependency>
 
 		<!-- Use log4j2 as logging framework -->
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>
-			<artifactId>log4j-slf4j-impl</artifactId>
-			<version>2.17.2</version>
+			<artifactId>log4j-slf4j2-impl</artifactId>
+			<version>2.26.1</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>
 			<artifactId>log4j-core</artifactId>
-			<version>2.17.2</version>
+			<version>2.26.1</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>
 			<artifactId>log4j-jul</artifactId>
-			<version>2.17.2</version>
+			<version>2.26.1</version>
 		</dependency>
 	</dependencies>
 	
 	<properties>
-		<jdk.version>11</jdk.version>
-		<jersey.version>2.30</jersey.version>
+		<jdk.version>21</jdk.version>
+		<jersey.version>4.0.3</jersey.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.warName>doxi</project.warName>
 		<!-- Required due to a problem in OpenJDK, see https://bugs.java.com/bugdatabase/view_bug.do?bug_id=8212233-->
